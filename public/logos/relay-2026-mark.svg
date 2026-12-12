@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 48" fill="none">
+  <rect width="48" height="48" fill="#15191D"/>
+  <rect x="1" y="1" width="46" height="46" stroke="#292E33" stroke-width="2"/>
+  <path d="M12 36V12H27C32.5 12 36 15 36 20C36 24 33.6 26.8 29.5 27.7L36 36H29L23.5 28.4H18.5V36H12ZM18.5 23.2H26.2C28.8 23.2 30.1 22 30.1 20C30.1 18 28.8 16.8 26.2 16.8H18.5V23.2Z" fill="#F4F4F0"/>
+  <path d="M35 8H40V16L35 21V8Z" fill="#C6FF00"/>
+  <text x="62" y="29" fill="#F4F4F0" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="22" letter-spacing="1.5">RELAY 2026</text>
+</svg>

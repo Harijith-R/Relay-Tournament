@@ -1,0 +1,95 @@
+:root {
+  --bg-primary: #090b0d;
+  --bg-secondary: #15191d;
+  --bg-surface: #111519;
+  --accent-primary: #c6ff00;
+  --accent-secondary: #ff5a36;
+  --text-primary: #f4f4f0;
+  --text-secondary: #a0a6ad;
+  --text-muted: #777e86;
+  --border-color: #292e33;
+
+  --font-display: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Technical Arena Grid Texture */
+.bg-arena-grid {
+  background-image:
+    linear-gradient(to right, rgba(41, 46, 51, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(41, 46, 51, 0.35) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle Broadcast Halftone Pattern */
+.bg-halftone {
+  background-image: radial-gradient(rgba(244, 244, 240, 0.08) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+/* Subtle Film Grain Overlay */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Diagonal Broadcast Separator */
+.diagonal-cut-br {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+}
+
+.diagonal-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(41, 46, 51, 0.45),
+    rgba(41, 46, 51, 0.45) 2px,
+    transparent 2px,
+    transparent 10px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
