@@ -1,6 +1,8 @@
 import { GalleryItem } from '../types/tournament';
 import {
   ARENA_IMAGE_URL,
+  DENNY_TEAM_PHOTO,
+  HARIJITH_TEAM_PHOTO,
   HERO_IMAGE_URL,
   OG_BANNER_IMAGE_URL,
   RACKET_IMAGE_URL,
@@ -8,6 +10,26 @@ import {
 } from './tournament';
 
 export const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: 'gal-photo-denny',
+    title: 'Team Denny — 2026 Champions',
+    caption:
+      'Official tournament photograph · Team 06 (Captain: Denny) celebrating with their championship trophies after winning the Court 4 Grand Final.',
+    category: 'Team Photos',
+    imageUrl: DENNY_TEAM_PHOTO,
+    aspect: 'wide',
+    isPlaceholderVisual: false,
+  },
+  {
+    id: 'gal-photo-harijith',
+    title: 'Team Harijith — 2026 Runners-Up',
+    caption:
+      'Official tournament photograph · Team 01 (Captain: Harijith) with their runner-up trophies after topping Group A undefeated on Court 5.',
+    category: 'Team Photos',
+    imageUrl: HARIJITH_TEAM_PHOTO,
+    aspect: 'wide',
+    isPlaceholderVisual: false,
+  },
   {
     id: 'gal-01',
     title: 'Championship Jump Smash Concept',
@@ -19,8 +41,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gal-02',
-    title: 'Dual-Court Championship Arena',
-    caption: 'Design visual · Two dedicated Relay courts hosting Group A and Group B simultaneously.',
+    title: 'Championship Arena Courts',
+    caption: 'Design visual · Indoor championship courts hosting Group A (Court 5), Group B (Court 3), and Grand Final (Court 4).',
     category: 'Arena',
     imageUrl: ARENA_IMAGE_URL,
     aspect: 'wide',
@@ -47,7 +69,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-05',
     title: 'Centre Court Perspective',
-    caption: 'Design visual · Grand Final sightline from Court 1 baseline toward the championship net.',
+    caption: 'Design visual · Grand Final sightline on Court 4 toward the championship net.',
     category: 'Arena',
     imageUrl: OG_BANNER_IMAGE_URL,
     aspect: 'wide',
@@ -64,8 +86,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gal-07',
-    title: 'Muthooth Courts 1 & 2 Diagram',
-    caption: 'Design graphic · Group A assigned to Court 1 and Group B assigned to Court 2.',
+    title: 'Muthooth Courts 3, 4 & 5 Allocation',
+    caption: 'Design graphic · Group A on Court 5, Group B on Court 3, and the Grand Final on Court 4.',
     category: 'Court Blueprint',
     aspect: 'standard',
     isPlaceholderVisual: true,

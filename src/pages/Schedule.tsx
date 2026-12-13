@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { DRAW_PENDING_NOTICE, OPERATIONAL_NOTES, SCHEDULE_HEADING } from '../data/schedule';
+import { COMPLETED_TOURNAMENT_NOTICE, OPERATIONAL_NOTES, SCHEDULE_HEADING } from '../data/schedule';
 import { TOURNAMENT } from '../data/tournament';
 import { ScheduleTimeline } from '../components/schedule/ScheduleTimeline';
 import { SectionHeader } from '../components/ui/SectionHeader';
@@ -11,7 +11,7 @@ export default function Schedule() {
   usePageSeo({
     title: 'Event Timetable & Court Schedule | RELAY TOURNAMENT 2026',
     description:
-      'Complete 13 December 2026 event schedule for Crown Tournament Finals and RELAY TOURNAMENT 2026 at Muthooth Badminton Academy.',
+      'Complete 13 December 2026 event schedule, completed group-stage fixtures, and Grand Final outcome for RELAY TOURNAMENT 2026 at Muthooth Badminton Academy.',
   });
 
   return (
@@ -21,7 +21,7 @@ export default function Schedule() {
           index="01"
           kicker={`${TOURNAMENT.date} · ${TOURNAMENT.venue}`}
           title={SCHEDULE_HEADING}
-          subtitle="Two separate competitions on one tournament day. Crown Tournament Finals run first from 6:30 AM to 7:30 AM, followed by the RELAY TOURNAMENT 2026 programme from 8:30 AM."
+          subtitle="Two separate competitions on one tournament day. Crown Tournament Finals ran from 6:30 AM to 7:30 AM, followed by the RELAY TOURNAMENT 2026 programme from 8:30 AM."
           action={
             <div
               className="inline-flex items-center bg-[#15191D] border border-[#292E33] p-1"
@@ -50,7 +50,7 @@ export default function Schedule() {
           }
         />
 
-        {/* Event Parameters & Draw Pending Banner */}
+        {/* Event Parameters & Completed Status Banner */}
         <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#292E33] bg-[#15191D]">
           <div className="lg:col-span-8 p-6 grid grid-cols-2 sm:grid-cols-4 gap-6 border-b lg:border-b-0 lg:border-r border-[#292E33]">
             <div>
@@ -80,11 +80,11 @@ export default function Schedule() {
           </div>
 
           <div className="lg:col-span-4 p-6 bg-[#090B0D] flex flex-col justify-center">
-            <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#FF5A36]">
-              Group Stage Order Status
+            <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C6FF00]">
+              Championship Status
             </div>
             <div className="mt-1 font-display text-xl font-extrabold uppercase tracking-wide text-[#F4F4F0]">
-              {DRAW_PENDING_NOTICE}
+              {COMPLETED_TOURNAMENT_NOTICE}
             </div>
           </div>
         </div>

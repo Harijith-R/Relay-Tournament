@@ -18,7 +18,7 @@ export function VenueSection() {
           aria-hidden="true"
         />
         <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#F4F4F0]">
-          <span>2 Relay Courts · Group A & Group B</span>
+          <span>Courts 3, 4 & 5 · Group A, Group B & Grand Final</span>
           <span className="text-[#C6FF00]">13 December 2026</span>
         </div>
       </div>
@@ -34,7 +34,7 @@ export function VenueSection() {
           </h3>
           <p className="mt-3 text-sm text-[#A0A6AD] leading-relaxed">
             Host arena for both the morning Crown Tournament Finals and the full RELAY TOURNAMENT 2026 championship
-            across Court 1 and Court 2.
+            across Court 5 (Group A), Court 3 (Group B), and Court 4 (Grand Final).
           </p>
 
           <dl className="mt-6 pt-6 border-t border-[#292E33] space-y-3 text-sm">
@@ -43,8 +43,8 @@ export function VenueSection() {
               <dd className="font-semibold text-[#F4F4F0]">{TOURNAMENT.date}</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="text-[#777E86]">Relay Courts</dt>
-              <dd className="font-semibold text-[#F4F4F0] tabular-nums">2 Dedicated Courts</dd>
+              <dt className="text-[#777E86]">Court Allocation</dt>
+              <dd className="font-semibold text-[#F4F4F0] tabular-nums">Courts 3, 4 & 5</dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-[#777E86]">Captain Briefing</dt>

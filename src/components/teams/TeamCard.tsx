@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { Team } from '../../types/tournament';
+import { getTeamOutcome } from '../../data/results';
 import { TeamBadge } from './TeamBadge';
 
 interface TeamCardProps {
@@ -10,6 +11,14 @@ interface TeamCardProps {
 export function TeamCard({ team }: TeamCardProps) {
   const previewPlayers = team.players.filter((p) => !p.isCaptain).slice(0, 5);
   const remainingCount = team.players.length - 1 - previewPlayers.length;
+  const { standing, honourLabel } = getTeamOutcome(team.slug);
+
+  const footerLabel =
+    honourLabel === 'RELAY TOURNAMENT 2026 CHAMPIONS'
+      ? `Champion · ${standing.wins}W–${standing.losses}L (${standing.points} PTS)`
+      : honourLabel === 'Grand Finalist (Runner-Up)'
+        ? `Grand Finalist · ${standing.wins}W–${standing.losses}L (${standing.points} PTS)`
+        : `Group ${team.group} · ${standing.wins}W–${standing.losses}L (${standing.points} PTS)`;
 
   return (
     <article className="group relative bg-[#15191D] border border-[#292E33] hover:border-[#F4F4F0]/50 transition-colors duration-200 flex flex-col">
@@ -64,9 +73,17 @@ export function TeamCard({ team }: TeamCardProps) {
           )}
         </div>
 
-        <div className="mt-6 pt-4 border-t border-[#292E33] flex items-center justify-between">
-          <span className="text-xs text-[#777E86] tabular-nums">
-            {team.officialMatchSize} Official Match Slots
+        <div className="mt-6 pt-4 border-t border-[#292E33] flex items-center justify-between gap-2">
+          <span
+            className={`text-xs font-semibold tabular-nums ${
+              honourLabel === 'RELAY TOURNAMENT 2026 CHAMPIONS'
+                ? 'text-[#C6FF00]'
+                : honourLabel === 'Grand Finalist (Runner-Up)'
+                  ? 'text-[#FF5A36]'
+                  : 'text-[#777E86]'
+            }`}
+          >
+            {footerLabel}
           </span>
           <Link
             to={`/teams/${team.slug}`}

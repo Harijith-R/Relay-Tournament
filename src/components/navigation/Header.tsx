@@ -5,6 +5,7 @@ import { Menu, X } from 'lucide-react';
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'Teams', to: '/teams' },
+  { label: 'Results', to: '/results' },
   { label: 'Rules', to: '/rules' },
   { label: 'Venue', to: '/venue' },
   { label: 'Gallery', to: '/gallery' },
@@ -14,6 +15,7 @@ const NAV_ITEMS = [
 const MOBILE_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'Teams', to: '/teams' },
+  { label: 'Results', to: '/results' },
   { label: 'Rules', to: '/rules' },
   { label: 'Schedule', to: '/schedule' },
   { label: 'Venue', to: '/venue' },

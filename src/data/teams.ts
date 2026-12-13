@@ -204,7 +204,7 @@ export const GROUP_DEFINITIONS: Record<
     id: GroupId;
     name: string;
     subtitle: string;
-    court: 'Court 1' | 'Court 2';
+    court: 'Court 3' | 'Court 5';
     teamSlugs: Team['slug'][];
   }
 > = {
@@ -212,14 +212,14 @@ export const GROUP_DEFINITIONS: Record<
     id: 'A',
     name: 'GROUP A',
     subtitle: 'Three-team round robin · Winner qualifies for the Grand Final',
-    court: 'Court 1',
+    court: 'Court 5',
     teamSlugs: ['harijith', 'suchith', 'rajiv'],
   },
   B: {
     id: 'B',
     name: 'GROUP B',
     subtitle: 'Three-team round robin · Winner qualifies for the Grand Final',
-    court: 'Court 2',
+    court: 'Court 3',
     teamSlugs: ['nibin', 'vivek', 'denny'],
   },
 };

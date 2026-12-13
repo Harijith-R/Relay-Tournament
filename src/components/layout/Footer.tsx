@@ -5,6 +5,7 @@ import { TOURNAMENT } from '../../data/tournament';
 const FOOTER_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Teams', to: '/teams' },
+  { label: 'Official Results', to: '/results' },
   { label: 'Match Rules', to: '/rules' },
   { label: 'Event Schedule', to: '/schedule' },
   { label: 'Venue', to: '/venue' },

@@ -2,7 +2,7 @@ import { ScheduleSlot } from '../types/tournament';
 
 export const SCHEDULE_HEADING = 'CROWN & RELAY TOURNAMENT 2026 – EVENT TIMETABLE';
 
-export const DRAW_PENDING_NOTICE = 'GAME DRAW PENDING – LOTS AT 8:30 AM.';
+export const COMPLETED_TOURNAMENT_NOTICE = 'COMPLETED · MATCH ORDER DETERMINED BY LOTS.';
 
 export const SCHEDULE_SLOTS: ScheduleSlot[] = [
   {
@@ -26,11 +26,11 @@ export const SCHEDULE_SLOTS: ScheduleSlot[] = [
     title: 'RELAY CAPTAIN BRIEFING AND LOTS',
     competition: 'RELAY TOURNAMENT 2026',
     category: 'relay-briefing',
-    description: 'Mandatory pre-match captain alignment and official group draw.',
-    drawPendingNotice: DRAW_PENDING_NOTICE,
+    description: 'Pre-match captain alignment and morning lots determining Game 1, Game 2, and Game 3 order.',
+    statusNotice: 'LOTS COMPLETED AT 8:30 AM',
     activities: [
       'Rules briefing for captains by the organising committee.',
-      'Lots to determine Game 1, Game 2 and Game 3 in Groups A and B.',
+      'Lots conducted to determine Game 1, Game 2 and Game 3 order in Groups A and B.',
     ],
   },
   {
@@ -42,19 +42,21 @@ export const SCHEDULE_SLOTS: ScheduleSlot[] = [
     category: 'relay-group',
     roundLabel: 'ROUND 1',
     description: 'Simultaneous 100-point group-stage openers across both Relay courts.',
-    drawPendingNotice: DRAW_PENDING_NOTICE,
+    statusNotice: COMPLETED_TOURNAMENT_NOTICE,
     courts: [
       {
-        court: 'Court 1',
+        court: 'Court 5',
         group: 'A',
-        matchLabel: 'Group A – Game 1',
-        officiating: 'Third team in Group A',
+        matchLabel: 'Group A – Game 1: Suchith vs Rajiv',
+        winnerLabel: 'Winner: Team Rajiv',
+        officiating: 'Team Harijith (Third team in Group A)',
       },
       {
-        court: 'Court 2',
+        court: 'Court 3',
         group: 'B',
-        matchLabel: 'Group B – Game 1',
-        officiating: 'Third team in Group B',
+        matchLabel: 'Group B – Game 1: Nibin vs Vivek',
+        winnerLabel: 'Winner: Team Vivek',
+        officiating: 'Team Denny (Third team in Group B)',
       },
     ],
   },
@@ -76,19 +78,21 @@ export const SCHEDULE_SLOTS: ScheduleSlot[] = [
     category: 'relay-group',
     roundLabel: 'ROUND 2',
     description: 'Second round-robin fixtures across Group A and Group B.',
-    drawPendingNotice: DRAW_PENDING_NOTICE,
+    statusNotice: COMPLETED_TOURNAMENT_NOTICE,
     courts: [
       {
-        court: 'Court 1',
+        court: 'Court 5',
         group: 'A',
-        matchLabel: 'Group A – Game 2',
-        officiating: 'Third team in Group A',
+        matchLabel: 'Group A – Game 2: Harijith vs Suchith',
+        winnerLabel: 'Winner: Team Harijith',
+        officiating: 'Team Rajiv (Third team in Group A)',
       },
       {
-        court: 'Court 2',
+        court: 'Court 3',
         group: 'B',
-        matchLabel: 'Group B – Game 2',
-        officiating: 'Third team in Group B',
+        matchLabel: 'Group B – Game 2: Nibin vs Denny',
+        winnerLabel: 'Winner: Team Nibin',
+        officiating: 'Team Vivek (Third team in Group B)',
       },
     ],
   },
@@ -109,20 +113,22 @@ export const SCHEDULE_SLOTS: ScheduleSlot[] = [
     competition: 'RELAY TOURNAMENT 2026',
     category: 'relay-group',
     roundLabel: 'ROUND 3',
-    description: 'Final group-stage fixtures determining the Group A and Group B leaders.',
-    drawPendingNotice: DRAW_PENDING_NOTICE,
+    description: 'Final group-stage fixtures determining the Group A and Group B Grand Finalists.',
+    statusNotice: COMPLETED_TOURNAMENT_NOTICE,
     courts: [
       {
-        court: 'Court 1',
+        court: 'Court 5',
         group: 'A',
-        matchLabel: 'Group A – Game 3',
-        officiating: 'Third team in Group A',
+        matchLabel: 'Group A – Game 3: Harijith vs Rajiv',
+        winnerLabel: 'Winner: Team Harijith',
+        officiating: 'Team Suchith (Third team in Group A)',
       },
       {
-        court: 'Court 2',
+        court: 'Court 3',
         group: 'B',
-        matchLabel: 'Group B – Game 3',
-        officiating: 'Third team in Group B',
+        matchLabel: 'Group B – Game 3: Vivek vs Denny',
+        winnerLabel: 'Winner: Team Denny',
+        officiating: 'Team Nibin (Third team in Group B)',
       },
     ],
   },
@@ -133,8 +139,13 @@ export const SCHEDULE_SLOTS: ScheduleSlot[] = [
     title: 'RESULTS CALCULATION',
     competition: 'RELAY TOURNAMENT 2026',
     category: 'relay-break',
-    description: 'Official group standings verification and finalist confirmation.',
-    activities: ['Break.', 'Results calculation.', 'Finalist announcement.'],
+    description:
+      'Group A topped by Team Harijith (4 pts). Group B ended in a 3-way 2-point tie; Organising Committee tie-breaker advanced Team Denny.',
+    activities: [
+      'Group A Leader: Harijith (4 pts).',
+      'Group B 3-Way Tie (2 pts): Denny advanced via Committee tie-breaker.',
+      'Finalists Confirmed: Harijith vs Denny.',
+    ],
   },
   {
     id: 'slot-09-final',
@@ -143,12 +154,13 @@ export const SCHEDULE_SLOTS: ScheduleSlot[] = [
     title: 'GRAND FINAL',
     competition: 'RELAY TOURNAMENT 2026',
     category: 'relay-final',
-    description: '100-point championship decider to crown the RELAY TOURNAMENT 2026 CHAMPIONS!',
+    description: '100-point championship decider crowning Team Denny as RELAY TOURNAMENT 2026 CHAMPIONS!',
     courts: [
       {
-        court: 'Court 1',
+        court: 'Court 4',
         group: 'A vs B',
-        matchLabel: 'Group A Winner VS Group B Winner · Match target: 100 points',
+        matchLabel: 'Harijith vs Denny · Match target: 100 points',
+        winnerLabel: 'Champion: Team Denny',
       },
     ],
   },
@@ -159,7 +171,7 @@ export const SCHEDULE_SLOTS: ScheduleSlot[] = [
     title: 'RESULTS AND PRIZE DISTRIBUTION',
     competition: 'RELAY TOURNAMENT 2026',
     category: 'relay-final',
-    description: 'Official presentation of championship honours and closing address.',
+    description: 'Official presentation of championship honours to Team Denny and runners-up Team Harijith.',
   },
   {
     id: 'slot-11-lunch',

@@ -79,7 +79,7 @@ export default function About() {
             {
               num: '02',
               title: 'Event Venue',
-              body: `${TOURNAMENT.venue} hosts both Court 1 (Group A & Grand Final) and Court 2 (Group B) on ${TOURNAMENT.date}.`,
+              body: `${TOURNAMENT.venue} hosted Group A on Court 5, Group B on Court 3, and the Grand Final on Court 4 on ${TOURNAMENT.date}.`,
             },
             {
               num: '03',

@@ -40,14 +40,18 @@ function BlueprintVisual({ code }: { code?: string }) {
       <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A0A6AD]">
         Arena Allocation
       </div>
-      <div className="my-4 grid grid-cols-2 gap-3">
-        <div className="p-4 bg-[#15191D] border border-[#C6FF00]/50 text-center">
-          <div className="font-display text-2xl font-extrabold text-[#C6FF00]">COURT 01</div>
-          <div className="text-xs text-[#F4F4F0] mt-1">Group A + Grand Final</div>
+      <div className="my-4 grid grid-cols-3 gap-2">
+        <div className="p-3 bg-[#15191D] border border-[#C6FF00]/50 text-center">
+          <div className="font-display text-xl font-extrabold text-[#C6FF00]">COURT 05</div>
+          <div className="text-[11px] text-[#F4F4F0] mt-1">Group A</div>
         </div>
-        <div className="p-4 bg-[#15191D] border border-[#FF5A36]/50 text-center">
-          <div className="font-display text-2xl font-extrabold text-[#FF5A36]">COURT 02</div>
-          <div className="text-xs text-[#F4F4F0] mt-1">Group B Stage</div>
+        <div className="p-3 bg-[#15191D] border border-[#F4F4F0]/50 text-center">
+          <div className="font-display text-xl font-extrabold text-[#F4F4F0]">COURT 04</div>
+          <div className="text-[11px] text-[#C6FF00] mt-1">Grand Final</div>
+        </div>
+        <div className="p-3 bg-[#15191D] border border-[#FF5A36]/50 text-center">
+          <div className="font-display text-xl font-extrabold text-[#FF5A36]">COURT 03</div>
+          <div className="text-[11px] text-[#F4F4F0] mt-1">Group B</div>
         </div>
       </div>
       <div className="text-xs text-[#777E86]">Design Blueprint · Muthooth Badminton Academy</div>
@@ -108,7 +112,7 @@ export function GalleryGrid({ limit }: GalleryGridProps) {
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
                   <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C6FF00]">
-                    {item.category} · Design Visual
+                    {item.category} · {item.isPlaceholderVisual ? 'Design Visual' : 'Official Event Photo'}
                   </div>
                   <h3 className="mt-1 font-display text-xl font-bold uppercase tracking-tight text-[#F4F4F0]">
                     {item.title}
@@ -137,7 +141,7 @@ export function GalleryGrid({ limit }: GalleryGridProps) {
             <div className="flex items-center justify-between px-5 py-4 border-b border-[#292E33]">
               <div>
                 <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C6FF00]">
-                  {activeItem.category} · Design Placeholder
+                  {activeItem.category} · {activeItem.isPlaceholderVisual ? 'Design Placeholder' : 'Official Event Photo'}
                 </div>
                 <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#F4F4F0]">
                   {activeItem.title}

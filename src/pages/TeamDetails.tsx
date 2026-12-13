@@ -1,11 +1,12 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ShieldAlert, Trophy } from 'lucide-react';
 import {
   ADDITIONAL_PARTICIPANT_NOTICE,
   ROSTER_PENDING_NOTICE,
   TEAMS,
   getTeamBySlug,
 } from '../data/teams';
+import { GROUP_B_TIE_BREAKER_NOTE, getTeamOutcome } from '../data/results';
 import { TeamBadge } from '../components/teams/TeamBadge';
 import { PlayerAvatar } from '../components/players/PlayerAvatar';
 import { usePageSeo } from '../lib/seo';
@@ -20,7 +21,7 @@ export default function TeamDetails() {
       ? `Team ${team.number} — ${team.name} | RELAY TOURNAMENT 2026`
       : 'Team Not Found | RELAY TOURNAMENT 2026',
     description: team
-      ? `Official roster and captain profile for Team ${team.number} (${team.name}) in Group ${team.group} at RELAY TOURNAMENT 2026.`
+      ? `Official roster, captain profile, and match results for Team ${team.number} (${team.name}) in Group ${team.group} at RELAY TOURNAMENT 2026.`
       : 'Requested team profile was not found.',
   });
 
@@ -33,6 +34,9 @@ export default function TeamDetails() {
   const currentIdx = TEAMS.findIndex((t) => t.id === team.id);
   const prevTeam = TEAMS[(currentIdx - 1 + TEAMS.length) % TEAMS.length];
   const nextTeam = TEAMS[(currentIdx + 1) % TEAMS.length];
+  const outcome = getTeamOutcome(team.slug);
+  const isChampion = outcome.honourLabel === 'RELAY TOURNAMENT 2026 CHAMPIONS';
+  const isRunnerUp = outcome.honourLabel === 'Grand Finalist (Runner-Up)';
 
   return (
     <div className="py-12 sm:py-16">
@@ -63,7 +67,9 @@ export default function TeamDetails() {
                   <span aria-hidden="true" className="text-[#777E86]">·</span>
                   <span>Group {team.group}</span>
                   <span aria-hidden="true" className="text-[#777E86]">·</span>
-                  <span>{team.group === 'A' ? 'Court 1 Stage' : 'Court 2 Stage'}</span>
+                  <span className={isChampion ? 'text-[#C6FF00]' : isRunnerUp ? 'text-[#FF5A36]' : ''}>
+                    {outcome.honourLabel}
+                  </span>
                 </div>
                 <h1 className="mt-2 font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight text-[#F4F4F0] leading-none">
                   {team.name}
@@ -77,25 +83,86 @@ export default function TeamDetails() {
 
             <dl className="grid grid-cols-3 gap-4 sm:gap-6 pt-6 lg:pt-0 border-t lg:border-t-0 border-[#292E33]">
               <div>
+                <dt className="text-[11px] uppercase tracking-wider text-[#777E86]">Group Record</dt>
+                <dd className="mt-1 font-display text-3xl font-extrabold text-[#C6FF00] tabular-nums">
+                  {outcome.standing.wins}W–{outcome.standing.losses}L
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[11px] uppercase tracking-wider text-[#777E86]">Group Points</dt>
+                <dd className="mt-1 font-display text-3xl font-extrabold text-[#F4F4F0] tabular-nums">
+                  {outcome.standing.points}
+                </dd>
+              </div>
+              <div>
                 <dt className="text-[11px] uppercase tracking-wider text-[#777E86]">Listed Total</dt>
                 <dd className="mt-1 font-display text-3xl font-extrabold text-[#F4F4F0] tabular-nums">
                   {team.totalListed}
                 </dd>
               </div>
-              <div>
-                <dt className="text-[11px] uppercase tracking-wider text-[#777E86]">Match Slots</dt>
-                <dd className="mt-1 font-display text-3xl font-extrabold text-[#C6FF00] tabular-nums">
-                  {team.officialMatchSize}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[11px] uppercase tracking-wider text-[#777E86]">Roster Status</dt>
-                <dd className="mt-1 text-xs font-bold uppercase tracking-wider text-[#F4F4F0]">
-                  {team.hasPendingOfficialRoster ? 'Awaiting 8-Player List' : '8 Official Confirmed'}
-                </dd>
-              </div>
             </dl>
           </div>
+        </section>
+
+        {/* Tournament Outcome & Match Log */}
+        <section className="bg-[#15191D] border border-[#292E33] p-6 sm:p-8 space-y-6" aria-label="Tournament match log">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 pb-4 border-b border-[#292E33]">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#C6FF00]">
+                {isChampion && <Trophy className="w-4 h-4" aria-hidden="true" />}
+                <span>Official Tournament Record</span>
+              </div>
+              <h2 className="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight text-[#F4F4F0]">
+                {outcome.honourLabel}
+              </h2>
+            </div>
+            <Link
+              to="/results"
+              className="text-xs font-bold uppercase tracking-[0.12em] text-[#C6FF00] hover:underline"
+            >
+              View Full Championship Results
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {outcome.matches.map((match) => {
+              const opponentSlug = match.team1Slug === team.slug ? match.team2Slug : match.team1Slug;
+              const opponent = getTeamBySlug(opponentSlug)!;
+              const didWin = match.winnerSlug === team.slug;
+
+              return (
+                <div key={match.id} className="p-4 bg-[#090B0D] border border-[#292E33] flex flex-col justify-between gap-3">
+                  <div className="flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#A0A6AD]">
+                    <span>
+                      {match.stage} · {match.gameLabel}
+                    </span>
+                    <span className="text-[#777E86]">{match.court}</span>
+                  </div>
+
+                  <div>
+                    <div className="text-xs text-[#777E86]">Opponent</div>
+                    <Link
+                      to={`/teams/${opponent.slug}`}
+                      className="font-display text-2xl font-extrabold uppercase text-[#F4F4F0] hover:text-[#C6FF00] transition-colors"
+                    >
+                      vs {opponent.name}
+                    </Link>
+                  </div>
+
+                  <div className="pt-3 border-t border-[#292E33] flex items-center justify-between text-xs">
+                    <span className={`font-bold uppercase tracking-wider ${didWin ? 'text-[#C6FF00]' : 'text-[#A0A6AD]'}`}>
+                      {didWin ? (match.stage === 'Grand Final' ? 'Champion' : 'Won') : 'Lost'}
+                    </span>
+                    <span className="text-[#777E86]">100-Point Format</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {team.group === 'B' && (
+            <p className="text-xs text-[#A0A6AD]">{GROUP_B_TIE_BREAKER_NOTE}</p>
+          )}
         </section>
 
         {/* Pending Official 8-Player Notice for 9-participant squads */}
@@ -110,9 +177,9 @@ export default function TeamDetails() {
                 {ROSTER_PENDING_NOTICE}
               </h2>
               <p className="text-sm text-[#A0A6AD] leading-relaxed">
-                This squad currently lists {team.totalListed} participants including the captain. In accordance with
-                official RELAY TOURNAMENT 2026 rules, the final eight-player match roster will be submitted prior to
-                play without pre-assigning any individual as reserve on this list.
+                This squad lists {team.totalListed} participants including the captain. In accordance with official
+                RELAY TOURNAMENT 2026 rules, the official eight-player match list is governed separately without
+                pre-assigning any individual as reserve on this website.
               </p>
               <p className="text-sm font-medium text-[#FF5A36]">{ADDITIONAL_PARTICIPANT_NOTICE}</p>
             </div>

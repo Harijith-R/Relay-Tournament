@@ -5,6 +5,7 @@ import { Layout } from './components/layout/Layout';
 const Home = lazy(() => import('./pages/Home'));
 const Teams = lazy(() => import('./pages/Teams'));
 const TeamDetails = lazy(() => import('./pages/TeamDetails'));
+const Results = lazy(() => import('./pages/Results'));
 const Rules = lazy(() => import('./pages/Rules'));
 const Schedule = lazy(() => import('./pages/Schedule'));
 const Venue = lazy(() => import('./pages/Venue'));
@@ -31,6 +32,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/teams" element={<Teams />} />
             <Route path="/teams/:slug" element={<TeamDetails />} />
+            <Route path="/results" element={<Results />} />
             <Route path="/rules" element={<Rules />} />
             <Route path="/schedule" element={<Schedule />} />
             <Route path="/venue" element={<Venue />} />

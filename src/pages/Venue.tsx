@@ -65,18 +65,16 @@ export default function Venue() {
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <dt className="text-[#777E86]">Relay Courts</dt>
-                  <dd className="font-semibold text-[#F4F4F0] tabular-nums">
-                    {TOURNAMENT.courtsCount} Dedicated Courts
-                  </dd>
+                  <dt className="text-[#777E86]">Group A Court</dt>
+                  <dd className="font-semibold text-[#F4F4F0] tabular-nums">Court 5</dd>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <dt className="text-[#777E86]">Court 1 Assignment</dt>
-                  <dd className="font-semibold text-[#F4F4F0]">Group A & Grand Final</dd>
+                  <dt className="text-[#777E86]">Group B Court</dt>
+                  <dd className="font-semibold text-[#F4F4F0] tabular-nums">Court 3</dd>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <dt className="text-[#777E86]">Court 2 Assignment</dt>
-                  <dd className="font-semibold text-[#F4F4F0]">Group B Group Stage</dd>
+                  <dt className="text-[#777E86]">Grand Final Court</dt>
+                  <dd className="font-semibold text-[#C6FF00] tabular-nums">Court 4</dd>
                 </div>
                 <div className="flex items-center justify-between gap-4">
                   <dt className="text-[#777E86]">Morning Opening</dt>

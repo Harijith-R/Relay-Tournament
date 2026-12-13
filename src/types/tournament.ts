@@ -29,6 +29,30 @@ export interface Team {
   identity: TeamIdentity;
 }
 
+export interface MatchResult {
+  id: string;
+  stage: 'Group A' | 'Group B' | 'Grand Final';
+  gameLabel: string;
+  court: 'Court 3' | 'Court 4' | 'Court 5';
+  team1Slug: Team['slug'];
+  team2Slug: Team['slug'];
+  winnerSlug: Team['slug'];
+  officiatingSlug?: Team['slug'];
+  note?: string;
+}
+
+export interface GroupStanding {
+  teamSlug: Team['slug'];
+  rankLabel: string;
+  played: number;
+  wins: number;
+  losses: number;
+  points: number;
+  qualifiedForFinal: boolean;
+  isTied: boolean;
+  statusNote: string;
+}
+
 export interface TournamentMeta {
   officialName: string;
   shortBrand: string;
@@ -63,9 +87,10 @@ export interface RuleSection {
 export type ScheduleCategory = 'crown' | 'relay-briefing' | 'relay-group' | 'relay-break' | 'relay-final' | 'hospitality';
 
 export interface CourtAssignment {
-  court: 'Court 1' | 'Court 2';
+  court: 'Court 3' | 'Court 4' | 'Court 5';
   group: GroupId | 'A vs B';
   matchLabel: string;
+  winnerLabel?: string;
   officiating?: string;
 }
 
@@ -78,7 +103,7 @@ export interface ScheduleSlot {
   category: ScheduleCategory;
   roundLabel?: string;
   description: string;
-  drawPendingNotice?: string;
+  statusNotice?: string;
   activities?: string[];
   courts?: CourtAssignment[];
 }
@@ -87,7 +112,7 @@ export interface GalleryItem {
   id: string;
   title: string;
   caption: string;
-  category: 'Arena' | 'Action' | 'Equipment' | 'Court Blueprint';
+  category: 'Team Photos' | 'Arena' | 'Action' | 'Equipment' | 'Court Blueprint';
   imageUrl?: string;
   aspect: 'wide' | 'tall' | 'standard';
   isPlaceholderVisual: boolean;

@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { HeroSection } from '../components/hero/HeroSection';
+import { ChampionBanner } from '../components/results/ChampionBanner';
+import { RunnerUpBanner } from '../components/results/RunnerUpBanner';
 import { TournamentStatsStrip } from '../components/hero/TournamentStatsStrip';
+import { ResultsSection } from '../components/results/ResultsSection';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { GroupAllocationSection } from '../components/teams/GroupAllocationSection';
 import { TeamCard } from '../components/teams/TeamCard';
@@ -20,22 +23,46 @@ export default function Home() {
   usePageSeo({
     title: 'RELAY TOURNAMENT 2026 | One Court. Six Teams. One Champion.',
     description:
-      'Explore Relay Tournament 2026 at Muthooth Badminton Academy. Discover six teams, player profiles, match rules, event timetable and championship information.',
+      'Explore Relay Tournament 2026 at Muthooth Badminton Academy. Discover official results, Team Denny championship highlights, six teams, match rules, and timetable.',
   });
 
   return (
     <>
       <HeroSection />
+      <ChampionBanner />
+      <RunnerUpBanner />
       <TournamentStatsStrip />
 
-      {/* 01. Group Allocation */}
+      {/* 01. Official Results & Standings */}
       <section className="py-16 sm:py-20 border-b border-[#292E33]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <SectionHeader
             index="01"
-            kicker="Tournament Draw Structure"
-            title="Group Allocation"
-            subtitle="Six teams divided into Group A and Group B. Every team plays the other two sides in its group, with only the group winners advancing to the Grand Final."
+            kicker="Tournament Outcomes · 13 December 2026"
+            title="Official Results & Standings"
+            subtitle="Team Denny defeated Team Harijith in the Grand Final after emerging from a three-way 2-point tie in Group B via the Organising Committee tie-breaker."
+            action={
+              <Link
+                to="/results"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#C6FF00] text-[#090B0D] text-xs font-extrabold uppercase tracking-[0.12em] hover:bg-[#d8ff4d] transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>Open Full Results</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            }
+          />
+          <ResultsSection filter="all" showStandings />
+        </div>
+      </section>
+
+      {/* 02. Group Allocation & Final Table */}
+      <section className="py-16 sm:py-20 bg-[#0D1014] border-b border-[#292E33]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <SectionHeader
+            index="02"
+            kicker="Group Stage Summary"
+            title="Group Allocation & Standings"
+            subtitle="Six teams divided into Group A and Group B. Each side played the other two teams in its group, with the top team advancing to the Grand Final."
             action={
               <Link
                 to="/rules"
@@ -50,14 +77,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 02. Six-Team Showcase */}
-      <section className="py-16 sm:py-20 bg-[#0D1014] border-b border-[#292E33]">
+      {/* 03. Six-Team Showcase */}
+      <section className="py-16 sm:py-20 border-b border-[#292E33]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <SectionHeader
-            index="02"
+            index="03"
             kicker="Competing Squads"
             title="Six Teams. One Champion."
-            subtitle="Explore all six competing squads, their captains, and complete participant lists ahead of the 8:30 AM draw."
+            subtitle="Explore all six competing squads, their captains, final tournament records, and complete participant lists."
             action={
               <Link
                 to="/teams"
@@ -84,11 +111,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 03. Match Rules Highlights */}
-      <section className="py-16 sm:py-20 border-b border-[#292E33]">
+      {/* 04. Match Rules Highlights */}
+      <section className="py-16 sm:py-20 bg-[#0D1014] border-b border-[#292E33]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <SectionHeader
-            index="03"
+            index="04"
             kicker="Competition Regulations"
             title="100-Point Match Rules"
             subtitle="Continuous Men's Doubles scoring with mandatory opposing-captain eliminations at 25, 50, and 75 points and compulsory full-squad participation."
@@ -107,14 +134,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 04. Event Timetable */}
-      <section className="py-16 sm:py-20 bg-[#0D1014] border-b border-[#292E33]">
+      {/* 05. Event Timetable */}
+      <section className="py-16 sm:py-20 border-b border-[#292E33]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <SectionHeader
-            index="04"
+            index="05"
             kicker={TOURNAMENT.date}
             title={SCHEDULE_HEADING}
-            subtitle="Crown Tournament Finals run from 6:30 AM to 7:30 AM as a separate morning competition before Relay Tournament 2026 begins at 8:30 AM."
+            subtitle="Crown Tournament Finals ran from 6:30 AM to 7:30 AM as a separate morning competition before Relay Tournament 2026 began at 8:30 AM."
             action={
               <Link
                 to="/schedule"
@@ -129,11 +156,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 05. Captain Spotlight */}
-      <section className="py-16 sm:py-20 border-b border-[#292E33]">
+      {/* 06. Captain Spotlight */}
+      <section className="py-16 sm:py-20 bg-[#0D1014] border-b border-[#292E33]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <SectionHeader
-            index="05"
+            index="06"
             kicker="Tactical Leadership"
             title="Captain Spotlight"
             subtitle="Each captain manages voluntary rally-by-rally substitutions, guarantees full eight-player participation, and selects opposing players for elimination at 25, 50, and 75 points."
@@ -142,14 +169,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 06. Venue */}
-      <section className="py-16 sm:py-20 bg-[#0D1014] border-b border-[#292E33]">
+      {/* 07. Venue */}
+      <section className="py-16 sm:py-20 border-b border-[#292E33]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <SectionHeader
-            index="06"
+            index="07"
             kicker="Championship Arena"
             title="Tournament Venue"
-            subtitle="All matches take place across two dedicated Relay courts at Muthooth Badminton Academy."
+            subtitle="Matches took place across Court 5 (Group A), Court 3 (Group B), and Court 4 (Grand Final) at Muthooth Badminton Academy."
             action={
               <Link
                 to="/venue"
@@ -164,14 +191,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 07. Gallery Preview */}
-      <section className="py-16 sm:py-20">
+      {/* 08. Gallery Preview */}
+      <section className="py-16 sm:py-20 bg-[#0D1014]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <SectionHeader
-            index="07"
+            index="08"
             kicker="Visual Archive"
-            title="Arena & Visual Preview"
-            subtitle="Design visuals and tournament graphics ahead of 13 December 2026. Match-day photography will be added after the tournament."
+            title="Championship & Team Gallery"
+            subtitle="Official Team Denny and Team Harijith photographs from Muthooth Badminton Academy alongside pre-event arena concepts."
             action={
               <Link
                 to="/gallery"

@@ -27,3 +27,5 @@ export const ARENA_IMAGE_URL = '/src/assets/images/arena_court_wide_179705684269
 export const SHUTTLECOCK_IMAGE_URL = '/src/assets/images/shuttlecock_closeup_1797056842844.jpg';
 export const RACKET_IMAGE_URL = '/src/assets/images/racket_detail_action_1797056842446.jpg';
 export const OG_BANNER_IMAGE_URL = '/src/assets/images/relay_og_banner_1797056844570.jpg';
+export const DENNY_TEAM_PHOTO = '/assets/aistudio/Denny_1d4e0b6e.jpeg';
+export const HARIJITH_TEAM_PHOTO = '/assets/aistudio/Harijith_1b6740e6.jpeg';

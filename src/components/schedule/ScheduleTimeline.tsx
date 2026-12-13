@@ -76,9 +76,9 @@ export function ScheduleTimeline({ compact = false, filter = 'all' }: ScheduleTi
                   <h3 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#F4F4F0]">
                     {slot.title}
                   </h3>
-                  {slot.drawPendingNotice && (
-                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#FF5A36]">
-                      {slot.drawPendingNotice}
+                  {slot.statusNotice && (
+                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#C6FF00]">
+                      {slot.statusNotice}
                     </span>
                   )}
                 </div>
@@ -111,8 +111,13 @@ export function ScheduleTimeline({ compact = false, filter = 'all' }: ScheduleTi
                         <div className="mt-1.5 font-display text-xl font-bold uppercase tracking-tight text-[#F4F4F0]">
                           {courtItem.matchLabel}
                         </div>
+                        {courtItem.winnerLabel && (
+                          <div className="mt-2 text-xs font-bold uppercase tracking-[0.1em] text-[#C6FF00]">
+                            {courtItem.winnerLabel}
+                          </div>
+                        )}
                         {courtItem.officiating && (
-                          <div className="mt-2 text-xs text-[#A0A6AD]">
+                          <div className="mt-1.5 text-xs text-[#A0A6AD]">
                             Officiating: <span className="text-[#F4F4F0] font-medium">{courtItem.officiating}</span>
                           </div>
                         )}

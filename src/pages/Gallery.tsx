@@ -38,14 +38,14 @@ export default function Gallery() {
           index="01"
           kicker="Visual Archive"
           title="Championship Gallery"
-          subtitle="Pre-tournament design visuals and court blueprints. Official match-day photographs from Muthooth Badminton Academy will replace these placeholders following 13 December 2026."
+          subtitle="Official Team Denny and Team Harijith championship photographs alongside pre-event editorial visuals and court blueprints from Muthooth Badminton Academy."
           action={
             <div
               className="inline-flex flex-wrap items-center bg-[#15191D] border border-[#292E33] p-1"
               role="group"
               aria-label="Filter gallery"
             >
-              {(['All', 'Action', 'Arena', 'Equipment', 'Court Blueprint'] as FilterCat[]).map((cat) => (
+              {(['All', 'Team Photos', 'Action', 'Arena', 'Equipment', 'Court Blueprint'] as FilterCat[]).map((cat) => (
                 <button
                   key={cat}
                   type="button"
@@ -64,8 +64,8 @@ export default function Gallery() {
         />
 
         <div className="px-5 py-3.5 bg-[#15191D] border border-[#292E33] text-xs text-[#A0A6AD]">
-          Design Placeholders Notice: Images below are editorial badminton concepts prepared for the pre-event launch
-          and are not presented as past event photographs.
+          Gallery Note: Team Denny and Team Harijith photos are official 13 December 2026 event photographs; editorial
+          arena and equipment frames remain labeled as pre-event design concepts.
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
@@ -96,7 +96,9 @@ export default function Gallery() {
                   ) : (
                     <div className="w-full h-full bg-[#090B0D] bg-arena-grid p-8 flex flex-col justify-center items-center text-center">
                       <span className="font-display text-3xl font-extrabold uppercase text-[#C6FF00]">
-                        {item.visualCode === 'MILESTONES_100' ? '25 / 50 / 75 / 100' : 'COURT 01 · COURT 02'}
+                        {item.visualCode === 'MILESTONES_100'
+                          ? '25 / 50 / 75 / 100'
+                          : 'COURT 05 · COURT 04 · COURT 03'}
                       </span>
                       <span className="mt-2 text-xs uppercase tracking-[0.14em] text-[#A0A6AD]">
                         {item.title}
@@ -109,7 +111,7 @@ export default function Gallery() {
                 </div>
                 <div className="p-5">
                   <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C6FF00]">
-                    {item.category} · Design Placeholder
+                    {item.category} · {item.isPlaceholderVisual ? 'Design Placeholder' : 'Official Event Photo'}
                   </div>
                   <h2 className="mt-1 font-display text-2xl font-bold uppercase tracking-tight text-[#F4F4F0]">
                     {item.title}
@@ -136,7 +138,8 @@ export default function Gallery() {
               <div className="flex items-center justify-between px-5 py-4 border-b border-[#292E33]">
                 <div>
                   <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C6FF00]">
-                    {activeItem.category} · Design Placeholder
+                    {activeItem.category} ·{' '}
+                    {activeItem.isPlaceholderVisual ? 'Design Placeholder' : 'Official Event Photo'}
                   </div>
                   <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#F4F4F0]">
                     {activeItem.title}
@@ -162,7 +165,9 @@ export default function Gallery() {
                 ) : (
                   <div className="p-8 text-center">
                     <div className="font-display text-5xl font-extrabold uppercase text-[#C6FF00]">
-                      {activeItem.visualCode === 'MILESTONES_100' ? '25 / 50 / 75 / 100' : 'COURT 01 · COURT 02'}
+                      {activeItem.visualCode === 'MILESTONES_100'
+                        ? '25 / 50 / 75 / 100'
+                        : 'COURT 05 · COURT 04 · COURT 03'}
                     </div>
                     <p className="mt-3 text-sm text-[#A0A6AD]">{activeItem.caption}</p>
                   </div>
