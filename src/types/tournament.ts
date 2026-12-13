@@ -75,6 +75,14 @@ export interface TournamentMeta {
   sisterEventName: string;
 }
 
+export interface LeadershipMember {
+  id: string;
+  number?: string;
+  name: string;
+  initials: string;
+  title: 'Founder' | 'Organising Committee';
+}
+
 export interface RuleSection {
   id: string;
   code: string;

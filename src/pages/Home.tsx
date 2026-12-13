@@ -13,6 +13,7 @@ import { RulesHighlightsSection } from '../components/rules/RulesHighlightsSecti
 import { ScheduleTimeline } from '../components/schedule/ScheduleTimeline';
 import { VenueSection } from '../components/venue/VenueSection';
 import { GalleryGrid } from '../components/gallery/GalleryGrid';
+import { OrganisingCommitteeSection } from '../components/about/OrganisingCommitteeSection';
 import { RevealSection } from '../components/animations/RevealSection';
 import { TEAMS } from '../data/teams';
 import { SCHEDULE_HEADING } from '../data/schedule';
@@ -192,7 +193,7 @@ export default function Home() {
       </section>
 
       {/* 08. Gallery Preview */}
-      <section className="py-16 sm:py-20 bg-[#0D1014]">
+      <section className="py-16 sm:py-20 bg-[#0D1014] border-b border-[#292E33]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <SectionHeader
             index="08"
@@ -202,7 +203,7 @@ export default function Home() {
             action={
               <Link
                 to="/gallery"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#15191D] border border-[#292E33] hover:border-[#C6FF00] text-xs font-bold uppercase tracking-[0.12em] text-[#F4F4F0] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#15191D] border border-[#292E33] hover:border-[#C6FF00] text-xs font-bold uppercase tracking-[0.12em] text-[#F4F4F0] transition-colors whitespace-nowrap shrink-0"
               >
                 <span>Open Full Gallery</span>
                 <ArrowRight className="w-4 h-4 text-[#C6FF00]" />
@@ -210,6 +211,28 @@ export default function Home() {
             }
           />
           <GalleryGrid limit={3} />
+        </div>
+      </section>
+
+      {/* 09. Founder & Organising Committee */}
+      <section className="py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <SectionHeader
+            index="09"
+            kicker="Tournament Governance"
+            title="Founder & Organising Committee"
+            subtitle="Leadership behind RELAY TOURNAMENT 2026 and the Crown & Relay Organising Committee."
+            action={
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#15191D] border border-[#292E33] hover:border-[#C6FF00] text-xs font-bold uppercase tracking-[0.12em] text-[#F4F4F0] transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>About Tournament</span>
+                <ArrowRight className="w-4 h-4 text-[#C6FF00]" />
+              </Link>
+            }
+          />
+          <OrganisingCommitteeSection />
         </div>
       </section>
     </>

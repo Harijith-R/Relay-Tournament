@@ -1,4 +1,4 @@
-import { TournamentMeta } from '../types/tournament';
+import { LeadershipMember, TournamentMeta } from '../types/tournament';
 
 export const TOURNAMENT: TournamentMeta = {
   officialName: 'RELAY TOURNAMENT 2026',
@@ -21,6 +21,37 @@ export const TOURNAMENT: TournamentMeta = {
   organiserAttribution: 'Organising Committee – Crown & Relay Tournament 2026',
   sisterEventName: 'Crown Tournament',
 };
+
+export const TOURNAMENT_FOUNDER: LeadershipMember = {
+  id: 'founder-binu',
+  name: 'Binu',
+  initials: 'B',
+  title: 'Founder',
+};
+
+export const ORGANISING_COMMITTEE: LeadershipMember[] = [
+  {
+    id: 'committee-harijith',
+    number: '01',
+    name: 'Harijith',
+    initials: 'H',
+    title: 'Organising Committee',
+  },
+  {
+    id: 'committee-ajas',
+    number: '02',
+    name: 'Ajas',
+    initials: 'A',
+    title: 'Organising Committee',
+  },
+  {
+    id: 'committee-siyad',
+    number: '03',
+    name: 'Siyad',
+    initials: 'S',
+    title: 'Organising Committee',
+  },
+];
 
 export const HERO_IMAGE_URL = '/src/assets/images/hero_badminton_smash_1797056841939.jpg';
 export const ARENA_IMAGE_URL = '/src/assets/images/arena_court_wide_1797056842691.jpg';

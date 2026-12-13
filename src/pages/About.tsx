@@ -4,6 +4,7 @@ import { OG_BANNER_IMAGE_URL, TOURNAMENT } from '../data/tournament';
 import { CLOSING_STATEMENT } from '../data/rules';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { ArenaImage } from '../components/ui/ArenaImage';
+import { OrganisingCommitteeSection } from '../components/about/OrganisingCommitteeSection';
 import { usePageSeo } from '../lib/seo';
 
 export default function About() {
@@ -94,6 +95,17 @@ export default function About() {
             </div>
           ))}
         </div>
+
+        {/* 02. Founder & Organising Committee */}
+        <section className="pt-4 space-y-10" aria-label="Founder and Organising Committee">
+          <SectionHeader
+            index="02"
+            kicker="Tournament Governance"
+            title="Founder & Organising Committee"
+            subtitle={`Official tournament leadership for ${TOURNAMENT.officialName} and the ${TOURNAMENT.organiserAttribution}.`}
+          />
+          <OrganisingCommitteeSection />
+        </section>
 
         <div className="bg-[#15191D] border border-[#292E33] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
